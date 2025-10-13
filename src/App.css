@@ -1,28 +1,16 @@
 #root {
   max-width: 1280px;
-  margin:  auto;
+  margin:  auto ;
   padding: 2rem;
   text-align: center;
 }
-.task-item {
-  max-width: 600px; 
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  background: #fff;
-  padding: 1.1rem 1.25rem;
-  margin-bottom: 0.6rem;
-  border-radius: 10px;
-  border: 1px solid rgba(0,0,0,0.08);
-  cursor: pointer;
-  transition: transform .08s ease, box-shadow .12s ease;
-}
+
 .new-task{
   width: 100%;
   max-width: 600px;
   margin: 0 auto;
   display: flex;
-  gap: 10px;
+  gap:10px;
   align-items: center;
   justify-content: space-between;
   padding: 0; 
@@ -45,9 +33,27 @@
   border-radius: 12px;
   cursor: pointer;
 }
-#task-input{
+.task-item-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    flex:1;
+}
+.task-list {
+  max-width: 600px; 
+  margin: 0 auto;
+  width: 100%;
+  padding: 0;
+  list-style: none;
+  text-align: left; 
+}
+.task-item {
+  max-width: 600px; 
+  flex-grow:1;
   display: flex;
-  background: #2e2d32;
+  align-items: center;
+  gap: 1rem;
+  background: #fff;
   padding: 1.1rem 1.25rem;
   margin-bottom: 0.6rem;
   border-radius: 10px;
@@ -70,6 +76,9 @@
   font-size: 0.85rem;
   border: 1px solid transparent;
 }
+
+
+
 
 .task-item[task-status="to do"] {
   border-color: rgba(255,197,66,0.2);
@@ -120,4 +129,34 @@
   border-radius: 50%;
   flex: 0 0 12px;
   margin-right: 0.4rem;
+}
+
+
+.delete-icon-button {
+    flex-shrink: 0;
+    background: none; 
+    border: none; 
+    cursor: pointer;
+    font-size: 1.5rem; 
+    padding: 10px; 
+    transition: transform 0.5s ease;
+}
+.delete-icon-button:hover {
+    transform: scale(1.5); 
+}
+
+.details-icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem; 
+    padding: 0 5px; 
+    margin-left: 5px;
+    color: #007bff; 
+    transition: transform 0.5s ease;
+}
+
+.details-icon-button:hover {
+    transform: scale(1.5);
+    color: #0056b3;
 }
