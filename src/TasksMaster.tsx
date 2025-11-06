@@ -6,18 +6,22 @@ interface TasksMasterProps {
     tasks: Task[];
     onToggleStatus: (taskId: string) => void;
     onDeleteTask: (taskId: string) => void; 
+    filter:"all"|"to do"|"done"|"doing"
 }
 
-const TasksMaster: React.FC<TasksMasterProps> = ({ tasks, onToggleStatus,onDeleteTask }) => {
+const TasksMaster: React.FC<TasksMasterProps> = ({ tasks, onToggleStatus,onDeleteTask,filter }) => {
     return (
         <p>
             <ul className="task-list">
             {tasks.map((task) => (
                 <div key={task.id} className="task-item-container"> 
-                    <TaskPreview 
+                    {   
+                        task.status === filter || filter === "all"?
+                        <TaskPreview 
                         task={task} 
                         onToggleStatus={onToggleStatus} 
-                    />
+                        />:null
+                    }
                     {task.status === "done" ? (
                         <button 
                             onClick={(e) => {

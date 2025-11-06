@@ -5,22 +5,24 @@ import { createTask, type Task} from './Task';
 import { BrowserRouter, Routes, Route, Outlet, Link } from 'react-router-dom';
 
 import TaskForm from './TaskForm';
+import TaskFilter from './TaskFilter';
 import TasksMaster from './TasksMaster'; 
 import TaskDetails from './TaskDetails'; 
 
 const AppLayout: React.FC = () => {
     return (
         <main>
-            {/* Si vous voulez que le titre soit un lien vers la page d'accueil, utilisez Link */}
+            
             <Link to="/" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <h1>Todo List</h1>
             </Link>
-            <Outlet /> {/* Ici s'afficheront TasksMaster ou TaskDetails */}
+            <Outlet /> 
         </main>
     );
 }
 function App() {
   const [tasks, setTasks] = useState<Task[]>(tasksCollection);
+  const [filterinput, setFilter] = useState<"all"|"to do"|"done"|"doing">("all");
   
   function addNewTask(content: string){
     const t:Task = createTask(content, "to do", new Date());
@@ -44,6 +46,7 @@ function App() {
     if (!confirmed) return;
     setTasks(prev => prev.filter(t => t.id !== id));
   }
+  
     return (
     <BrowserRouter>
         <Routes>
@@ -52,11 +55,12 @@ function App() {
                 <Route index element={
                     <>
                         <h4>Nombre de tâches : <>{tasks.length}</> </h4>
-                        <TaskForm onAddTask={addNewTask} />
+                        <TaskForm onAddTask={addNewTask}/>
                         <TasksMaster 
                             tasks={tasks} 
                             onDeleteTask={deleteTask}
                             onToggleStatus={toggleStatus}
+                            filter = {filterinput}
                         />
                     </>
                 } />

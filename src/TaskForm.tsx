@@ -22,7 +22,7 @@ const TaskForm: React.FC<TaskFormProps> = ({ onAddTask }) => {
             handleClick();
         }
     };
-    
+
     return (
         <div className="new-task">
             <input
